@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+
+  --color-pitch-void: #090d16;
+  --color-stadium-card: #0f172a;
+  --color-stadium-line: #1e293b;
+  --color-turf-400: #4ade80;
+  --color-turf-500: #22c55e;
+  --color-turf-600: #10b981;
+  --color-trophy-400: #fbbf24;
+  --color-trophy-500: #f59e0b;
+  --color-crimson-400: #f87171;
+  --color-crimson-500: #ef4444;
+  --color-broadcast-400: #38bdf8;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-pitch-void: #090d16;
+  --bg-stadium-card: rgba(15, 23, 42, 0.72);
+  --border-subtle: #1e293b;
+  --accent-turf: #22c55e;
+  --accent-emerald: #10b981;
+  --accent-trophy: #f59e0b;
+  --accent-crimson: #ef4444;
+  --accent-broadcast: #38bdf8;
+}
+
+html,
+body {
+  background-color: var(--bg-pitch-void);
+  color: #f1f5f9;
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fondo Night Stadium con reflectores sutiles y textura tipo Broadcast */
+.stadium-bg {
+  background-color: #090d16;
+  background-image:
+    radial-gradient(ellipse 75% 42% at 50% -8%, rgba(34, 197, 94, 0.16), transparent 62%),
+    radial-gradient(ellipse 45% 32% at 92% 6%, rgba(245, 158, 11, 0.09), transparent 60%),
+    radial-gradient(ellipse 45% 30% at 8% 12%, rgba(56, 189, 248, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.28) 0%, #090d16 58%);
+}
+
+.pitch-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 41, 59, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.glass-stadium {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #1e293b;
+}
+
+.font-display {
+  font-family: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
